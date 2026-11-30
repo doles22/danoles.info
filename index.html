@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1b2c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23c6a15b'%3EDO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0e1b2c;
@@ -108,6 +108,36 @@
     .split { gap: 18px; }
     section { padding: 76px 0; }
   }
+
+  /* Quest chest: the one game-styled element on the page. Links to quest.html */
+  .quest { position: fixed; left: 0; top: 0; z-index: 50; width: 230px; opacity: 0; transition: opacity .6s ease; will-change: transform; font-family: "Pixelify Sans", var(--sans); }
+  .quest.show { opacity: 1; }
+  .quest-link { display: flex; flex-direction: column; align-items: center; gap: 4px; outline: none; }
+  .quest-bubble { position: relative; background: #0c1220; color: #f3ead2; border: 3px solid #f3ead2; border-radius: 6px; box-shadow: inset 0 0 0 2px #0c1220, inset 0 0 0 4px #e9b949, 0 10px 24px rgba(0,0,0,.35); padding: 10px 16px 12px; text-align: center; line-height: 1.25; }
+  .quest-bubble b { display: block; color: #e9b949; font-size: 18px; font-weight: 700; }
+  .quest-bubble span { display: block; font-size: 15px; margin-top: 3px; }
+  .quest-bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 12px; height: 12px; margin-left: -6px; background: #0c1220; border-right: 3px solid #f3ead2; border-bottom: 3px solid #f3ead2; transform: rotate(45deg); }
+  .quest-link:hover .quest-bubble, .quest-link:focus-visible .quest-bubble { border-color: #fff; }
+  .quest-link:focus-visible .quest-bubble { outline: 3px solid #e9b949; outline-offset: 3px; }
+  .quest-chest { width: 72px; height: 90px; shape-rendering: crispEdges; animation: quest-bob 1.1s steps(2) infinite; filter: drop-shadow(0 6px 0 rgba(0,0,0,.22)); }
+  .quest-chest .lid-open, .quest-chest .rays { display: none; }
+  .quest-link:hover .lid-open, .quest-link:focus-visible .lid-open, .quest.is-open .lid-open,
+  .quest-link:hover .rays, .quest-link:focus-visible .rays, .quest.is-open .rays { display: inline; }
+  .quest-link:hover .lid-shut, .quest-link:focus-visible .lid-shut, .quest.is-open .lid-shut { display: none; }
+  .quest-chest .twinkle { animation: quest-twinkle 2.4s steps(1) infinite; }
+  .quest-x { position: absolute; top: -10px; right: 2px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #f3ead2; background: #0c1220; color: #f3ead2; font: 700 15px/1 "Pixelify Sans", var(--sans); cursor: pointer; display: grid; place-items: center; }
+  .quest-x:hover { background: #c8463a; }
+  .quest-x:focus-visible { outline: 3px solid #e9b949; outline-offset: 2px; }
+  @keyframes quest-bob { 50% { transform: translateY(-4px); } }
+  @keyframes quest-twinkle { 0%, 80% { opacity: 0; } 85%, 95% { opacity: 1; } }
+  @media (max-width: 700px) {
+    .quest { width: 180px; }
+    .quest-bubble { padding: 8px 12px 10px; }
+    .quest-bubble b { font-size: 16px; }
+    .quest-bubble span { font-size: 13px; }
+    .quest-chest { width: 56px; height: 70px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .quest-chest, .quest-chest .twinkle { animation: none; } .quest { transition: none; } }
 </style>
 </head>
 <body>
@@ -191,10 +221,79 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr">2026</span> Dan Oles</span>
-    <span><a href="https://www.morningpm.com/" target="_blank" rel="noopener">MorningPM</a></span>
   </div>
 </footer>
 
+<div class="quest" id="quest">
+  <a class="quest-link" href="quest.html" aria-label="Play The Roadmap Quest, a game version of my career">
+    <span class="quest-bubble"><b>A quest awaits!</b><span>Open the chest to play through my career</span></span>
+    <svg class="quest-chest" viewBox="0 -4 16 20" aria-hidden="true">
+      <g class="rays" fill="#fff6c0"><rect x="7" y="-4" width="2" height="3"/><rect x="2" y="-2" width="1" height="2"/><rect x="13" y="-2" width="1" height="2"/><rect x="0" y="2" width="2" height="1"/><rect x="14" y="2" width="2" height="1"/></g>
+      <g class="lid-shut">
+        <rect x="1" y="3" width="14" height="12" fill="#3a2210"/><rect x="2" y="4" width="12" height="10" fill="#a0602a"/>
+        <rect x="2" y="7" width="12" height="2" fill="#e2b23c"/><rect x="4" y="4" width="2" height="10" fill="#e2b23c"/><rect x="10" y="4" width="2" height="10" fill="#e2b23c"/>
+        <rect x="7" y="8" width="2" height="3" fill="#f5d76e"/><rect x="2" y="4" width="12" height="1" fill="#ffffff" fill-opacity=".35"/>
+        <g class="twinkle" fill="#ffffff"><rect x="13" y="-1" width="1" height="5"/><rect x="11" y="1" width="5" height="1"/></g>
+      </g>
+      <g class="lid-open">
+        <rect x="1" y="1" width="14" height="14" fill="#3a2210"/><rect x="2" y="2" width="12" height="4" fill="#a0602a"/>
+        <rect x="2" y="6" width="12" height="3" fill="#1a0d05"/><rect x="5" y="5" width="6" height="3" fill="#f3e2b8"/><rect x="7" y="5" width="2" height="3" fill="#c8463a"/>
+        <rect x="1" y="8" width="14" height="1" fill="#3a2210"/><rect x="2" y="9" width="12" height="5" fill="#a0602a"/><rect x="2" y="10" width="12" height="2" fill="#e2b23c"/>
+      </g>
+    </svg>
+  </a>
+  <button class="quest-x" type="button" aria-label="Hide the quest chest">×</button>
+</div>
+
+<script>
+(function () {
+  var q = document.getElementById('quest');
+  if (!q) return;
+  try { if (sessionStorage.getItem('questChestHidden') === '1') { q.remove(); return; } } catch (e) {}
+  var link = q.querySelector('.quest-link');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var t = Math.random() * 60, last = performance.now(), paused = false;
+
+  function place() {
+    var W = document.documentElement.clientWidth, H = window.innerHeight;
+    var w = q.offsetWidth, h = q.offsetHeight, m = 14, x, y;
+    if (reduce) { x = W - w - m; y = H - h - m; }
+    else {
+      // Slow wandering path across the screen; on phones it keeps to the lower part
+      var top = W < 700 ? H * 0.45 : m + 6;
+      x = m + (0.5 + 0.5 * Math.sin(t * 0.13)) * Math.max(0, W - w - 2 * m);
+      y = top + (0.5 + 0.5 * Math.sin(t * 0.09 + 1.3)) * Math.max(0, H - h - m - top);
+    }
+    q.style.transform = 'translate(' + Math.round(x) + 'px,' + Math.round(y) + 'px)';
+  }
+  function tick(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!paused) t += dt;
+    place();
+    if (q.isConnected && !reduce) requestAnimationFrame(tick);
+  }
+
+  ['mouseenter', 'focusin'].forEach(function (ev) { q.addEventListener(ev, function () { paused = true; }); });
+  ['mouseleave', 'focusout'].forEach(function (ev) { q.addEventListener(ev, function () { paused = false; }); });
+
+  link.addEventListener('click', function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    q.classList.add('is-open');
+    setTimeout(function () { window.location.href = link.getAttribute('href'); }, 380);
+  });
+  q.querySelector('.quest-x').addEventListener('click', function () {
+    try { sessionStorage.setItem('questChestHidden', '1'); } catch (e) {}
+    q.remove();
+  });
+  window.addEventListener('pageshow', function () { q.classList.remove('is-open'); });
+  window.addEventListener('resize', place);
+
+  place();
+  if (!reduce) requestAnimationFrame(tick);
+  setTimeout(function () { q.classList.add('show'); }, reduce ? 0 : 1200);
+})();
+</script>
 <script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
 </body>
 </html>
