@@ -6,7 +6,7 @@
 <title>Dan Oles · The Roadmap Quest</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pixelify+Sans:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful, warm, a little heroic; a portfolio you play.
    IDEA: a 16-bit top-down adventure cartridge: overworld, chests, scrolls, a keep.
@@ -15,16 +15,16 @@
    LAYOUT: title + HUD bar, game screen, touch pad on phones, short footer with contact. */
 :root{color-scheme:dark;--bg:#0f1d14;--ink:#f3ead2;--mute:#b9c4a8;--gold:#e9b949;--parch:#f2e2bb;--pink:#3b2a17;--red:#c8463a}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,#1d3a25,var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:17px/1.5 "Pixelify Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#1d3a25,var(--bg) 70%) fixed,var(--bg);color:var(--ink);font:17px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1180px;margin:0 auto;padding:16px max(3vw,12px) 24px;display:flex;flex-direction:column;gap:14px}
 header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px}
-h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:700;color:var(--gold);text-shadow:3px 3px 0 #000}
+h1{margin:0;font-family:"Pixelify Sans",system-ui,sans-serif;font-size:clamp(28px,4vw,40px);line-height:1.05;font-weight:700;color:var(--gold);text-shadow:3px 3px 0 #000}
 .sub{margin:4px 0 0;color:var(--mute);font-size:16px}
 .hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .scrolls{display:flex;gap:5px;align-items:center;min-height:44px;padding:6px 12px;background:#0a140d;border:2px solid #3c5a3f;border-radius:6px}
 .scrolls svg{width:22px;height:22px}
 .scrolls .s rect{fill:#3a5040}.scrolls .got rect{fill:var(--gold)}.scrolls .got .rb{fill:var(--red)}
-.count{margin-left:6px;font-weight:600;font-variant-numeric:tabular-nums}
+.count{margin-left:6px;font-weight:800;font-variant-numeric:tabular-nums}
 button{font:inherit;cursor:pointer}
 .btn{min-height:44px;padding:8px 16px;border-radius:6px;border:2px solid #000;background:var(--gold);color:#241a08;font-weight:700;box-shadow:0 3px 0 #000}
 .btn.alt{background:#2b4532;color:var(--ink)}
@@ -36,7 +36,7 @@ canvas#game{position:absolute;inset:0;width:100%;height:100%;image-rendering:pix
 canvas#game:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .dlg{position:absolute;left:12px;right:12px;bottom:12px;max-width:760px;margin:0 auto;background:#0c1220f2;border:3px solid var(--ink);border-radius:8px;box-shadow:inset 0 0 0 3px #0c1220,inset 0 0 0 5px var(--gold);padding:14px 20px 22px;font-size:clamp(17px,2.2vw,21px);line-height:1.4;min-height:100px;display:none;cursor:pointer}
 .dlg.on{display:block}
-.dlg b{color:var(--gold);display:block;font-size:15px;margin-bottom:2px;min-height:1em}
+.dlg b{color:var(--gold);display:block;font-size:15px;font-weight:800;margin-bottom:2px;min-height:1em}
 .dlg .nx{position:absolute;right:16px;bottom:6px;color:var(--gold);font-size:14px;animation:bob .7s steps(2) infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
 .modal{position:absolute;inset:0;display:none;place-items:center;background:#000b;padding:14px}
@@ -44,7 +44,7 @@ canvas#game:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .paper{width:min(560px,100%);max-height:100%;align-self:center;display:flex;flex-direction:column;min-height:0}
 .rod{height:16px;flex:none;margin:0 -10px;border-radius:8px;background:linear-gradient(#ead09a,#b08447 55%,#7a5528);box-shadow:0 0 0 3px var(--pink);position:relative;z-index:1}
 .sheet{overflow:auto;background:var(--parch);color:var(--pink);padding:22px clamp(18px,4vw,34px) 20px;box-shadow:0 0 0 3px var(--pink)}
-.sheet h2{margin:0 0 12px;font-size:clamp(26px,4vw,32px);line-height:1.05;text-wrap:balance}
+.sheet h2{margin:0 0 12px;font-family:"Pixelify Sans",system-ui,sans-serif;font-size:clamp(26px,4vw,32px);line-height:1.05;text-wrap:balance}
 .sheet p{margin:0 0 12px}
 .sheet .place{margin:0 0 4px;color:#8a5a24;font-weight:600;font-size:15px}
 .sheet blockquote{margin:0 0 14px;padding:4px 0 4px 14px;border-left:4px solid var(--red);font-size:19px;line-height:1.4}
@@ -62,7 +62,7 @@ canvas#game:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .title{background:radial-gradient(circle at 50% 40%,#0b1a10cc,#050b07f0)}
 .tcard{text-align:center;max-width:520px}
 .tcard canvas{width:96px;height:96px;image-rendering:pixelated;animation:bob 1s steps(2) infinite}
-.tcard h2{margin:8px 0 8px;font-size:clamp(34px,6vw,52px);line-height:1.05;color:var(--gold);text-shadow:4px 4px 0 #000}
+.tcard h2{margin:8px 0 8px;font-family:"Pixelify Sans",system-ui,sans-serif;font-size:clamp(34px,6vw,52px);line-height:1.05;color:var(--gold);text-shadow:4px 4px 0 #000}
 .tcard p{margin:0 0 18px;font-size:18px}
 .tcard .keys{margin:16px 0 0;color:var(--mute);font-size:15px}
 .pad{display:none;justify-content:space-between;align-items:center;padding:0 8px;user-select:none;-webkit-user-select:none}
