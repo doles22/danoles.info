@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230e1b2c'/%3E%3Ctext x='50%25' y='56%25' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='%23c6a15b'%3EDO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pixelify+Sans:wght@400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Nunito:wght@600;700&family=Pixelify+Sans:wght@700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap" rel="stylesheet">
 <style>
   :root {
     --ink: #0e1b2c;
@@ -110,12 +110,12 @@
   }
 
   /* Quest chest: the one game-styled element on the page. Links to quest.html */
-  .quest { position: fixed; left: 0; top: 0; z-index: 50; width: 230px; opacity: 0; transition: opacity .6s ease; will-change: transform; font-family: "Pixelify Sans", var(--sans); }
+  .quest { position: fixed; left: 0; top: 0; z-index: 50; width: 230px; opacity: 0; transition: opacity .6s ease; will-change: transform; font-family: Nunito, var(--sans); }
   .quest.show { opacity: 1; }
   .quest-link { display: flex; flex-direction: column; align-items: center; gap: 4px; outline: none; }
   .quest-bubble { position: relative; background: #0c1220; color: #f3ead2; border: 3px solid #f3ead2; border-radius: 6px; box-shadow: inset 0 0 0 2px #0c1220, inset 0 0 0 4px #e9b949, 0 10px 24px rgba(0,0,0,.35); padding: 10px 16px 12px; text-align: center; line-height: 1.25; }
-  .quest-bubble b { display: block; color: #e9b949; font-size: 18px; font-weight: 700; }
-  .quest-bubble span { display: block; font-size: 15px; margin-top: 3px; }
+  .quest-bubble b { display: block; font-family: "Pixelify Sans", var(--sans); color: #e9b949; font-size: 19px; font-weight: 700; }
+  .quest-bubble span { display: block; font-size: 15px; font-weight: 600; margin-top: 4px; }
   .quest-bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 12px; height: 12px; margin-left: -6px; background: #0c1220; border-right: 3px solid #f3ead2; border-bottom: 3px solid #f3ead2; transform: rotate(45deg); }
   .quest-link:hover .quest-bubble, .quest-link:focus-visible .quest-bubble { border-color: #fff; }
   .quest-link:focus-visible .quest-bubble { outline: 3px solid #e9b949; outline-offset: 3px; }
@@ -125,7 +125,7 @@
   .quest-link:hover .rays, .quest-link:focus-visible .rays, .quest.is-open .rays { display: inline; }
   .quest-link:hover .lid-shut, .quest-link:focus-visible .lid-shut, .quest.is-open .lid-shut { display: none; }
   .quest-chest .twinkle { animation: quest-twinkle 2.4s steps(1) infinite; }
-  .quest-x { position: absolute; top: -10px; right: 2px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #f3ead2; background: #0c1220; color: #f3ead2; font: 700 15px/1 "Pixelify Sans", var(--sans); cursor: pointer; display: grid; place-items: center; }
+  .quest-x { position: absolute; top: -10px; right: 2px; width: 28px; height: 28px; border-radius: 50%; border: 2px solid #f3ead2; background: #0c1220; color: #f3ead2; font: 700 15px/1 Nunito, var(--sans); cursor: pointer; display: grid; place-items: center; }
   .quest-x:hover { background: #c8463a; }
   .quest-x:focus-visible { outline: 3px solid #e9b949; outline-offset: 2px; }
   @keyframes quest-bob { 50% { transform: translateY(-4px); } }
